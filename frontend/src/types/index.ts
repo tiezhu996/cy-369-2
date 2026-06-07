@@ -30,3 +30,27 @@ export interface OverviewResponse {
   kpis: KpiItem[];
   records: OperationRecord[];
 }
+
+export type EquipmentCategory = "tent" | "sleepingBag" | "cookware" | "tableChair";
+
+export type EquipmentStatus = "sufficient" | "warning" | "shortage";
+
+export interface EquipmentStats {
+  category: EquipmentCategory;
+  name: string;
+  icon: string;
+  totalStock: number;
+  rentedCount: number;
+  availableCount: number;
+  status: EquipmentStatus;
+}
+
+export interface EquipmentBoardResponse {
+  categories: EquipmentStats[];
+  summary: {
+    totalEquipment: number;
+    totalRented: number;
+    totalAvailable: number;
+    shortageCategories: number;
+  };
+}

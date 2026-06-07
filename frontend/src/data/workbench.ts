@@ -1,4 +1,4 @@
-import type { FeatureItem, KpiItem, OperationRecord } from "../types";
+import type { FeatureItem, KpiItem, OperationRecord, EquipmentBoardResponse } from "../types";
 
 export const localFeatures: FeatureItem[] = [
   {
@@ -107,3 +107,50 @@ export const operationRecords: OperationRecord[] = [
     "priority": "中"
   }
 ];
+
+export const localEquipmentBoard: EquipmentBoardResponse = {
+  categories: [
+    {
+      category: "tent",
+      name: "帐篷",
+      icon: "⛺",
+      totalStock: 50,
+      rentedCount: 18,
+      availableCount: 32,
+      status: "sufficient",
+    },
+    {
+      category: "sleepingBag",
+      name: "睡袋",
+      icon: "🛏️",
+      totalStock: 80,
+      rentedCount: 45,
+      availableCount: 35,
+      status: "warning",
+    },
+    {
+      category: "cookware",
+      name: "炊具",
+      icon: "🍳",
+      totalStock: 30,
+      rentedCount: 28,
+      availableCount: 2,
+      status: "shortage",
+    },
+    {
+      category: "tableChair",
+      name: "桌椅",
+      icon: "🪑",
+      totalStock: 40,
+      rentedCount: 12,
+      availableCount: 28,
+      status: "sufficient",
+    },
+  ],
+  summary: {
+    totalEquipment: 200,
+    totalRented: 103,
+    totalAvailable: 97,
+    shortageCategories: 1,
+  },
+};
